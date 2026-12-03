@@ -140,15 +140,7 @@ export function HeroSection() {
             }`}
           >
             <div>
-              <p className="mb-3 inline-flex items-center gap-2.5 text-[10px] font-medium uppercase tracking-[0.28em] text-[#C5A15A] sm:mb-4 sm:gap-3 sm:text-[11px] sm:tracking-[0.32em]">
-                <span className="h-px w-6 bg-[#C5A15A]/70 sm:w-8" />
-                Coimbatore &middot; Tamil Nadu
-              </p>
-
               <h1 className="font-serif text-[2.45rem] font-normal leading-[1.05] tracking-tight text-[#FFFDF7] sm:text-6xl lg:text-[4.5rem]">
-                <span className="mb-2 block font-sans text-xs font-medium uppercase tracking-[0.34em] text-[#D4AF37] sm:mb-3 sm:text-sm sm:tracking-[0.38em]">
-                  RJ GOLD
-                </span>
                 Timeless Elegance.
                 <span className="block italic font-normal text-[#E5C97B]">
                   Crafted to Last Forever.
