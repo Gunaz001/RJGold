@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 
 export interface ScrollState {
   progress: number
@@ -15,6 +15,9 @@ export function GoldNecklaceModel({ scrollState, reducedMotion }: GoldNecklaceMo
   const rootRef = useRef<THREE.Group>(null)
   const pendantRef = useRef<THREE.Group>(null)
   const pointerTarget = useRef({ x: 0, y: 0 })
+  const { size } = useThree()
+  const isMobile = size.width < 768
+  const isTablet = size.width >= 768 && size.width < 1100
 
   // Shared physically-based luxury materials
   const materials = useMemo(() => {
@@ -206,59 +209,96 @@ export function GoldNecklaceModel({ scrollState, reducedMotion }: GoldNecklaceMo
       Math.min(delta * 4, 1),
     )
 
-    // 5-scene scroll choreography:
-    // Scene 01 (0.00 - 0.22): Floating studio hero, framed cleanly on the right margin
-    // Scene 02 (0.22 - 0.46): Slow sculptural rotation revealing depth
-    // Scene 03 (0.46 - 0.72): Close-up on ornate pendant
-    // Scene 04 (0.72 - 0.88): Three-quarter profile highlighting gold finish
-    // Scene 05 (0.88 - 1.00): Graceful upward exit transition
+    // Responsive 5-scene scroll choreography:
+    // Mobile: centered gracefully in the lower half beneath hero copy/CTAs with zero clipping
+    // Tablet: balanced right-offset framing
+    // Desktop: framed cleanly on the right margin
     let targetRotY = pointerTarget.current.x
     let targetRotX = -pointerTarget.current.y * 0.6
-    let targetPosX = 1.48
-    let targetPosY = 0.34
+    let targetPosX = isMobile ? 0 : isTablet ? 0.95 : 1.48
+    let targetPosY = isMobile ? -0.06 : isTablet ? 0.2 : 0.34
     let targetPosZ = 0
-    let targetScale = 0.68
+    let targetScale = isMobile ? 0.41 : isTablet ? 0.56 : 0.68
 
-    if (p < 0.22) {
-      const local = p / 0.22
-      targetPosX = THREE.MathUtils.lerp(1.48, 1.15, local)
-      targetPosY = THREE.MathUtils.lerp(0.34, 0.28, local)
-      targetScale = THREE.MathUtils.lerp(0.68, 0.74, local)
-      targetRotY += THREE.MathUtils.lerp(-0.22, 0.08, local)
-    } else if (p < 0.46) {
-      const local = (p - 0.22) / 0.24
-      targetPosX = THREE.MathUtils.lerp(1.15, 0.72, local)
-      targetPosY = THREE.MathUtils.lerp(0.28, 0.32, local)
-      targetScale = THREE.MathUtils.lerp(0.74, 0.8, local)
-      targetRotY += THREE.MathUtils.lerp(0.08, 0.62, local)
-      targetRotX += THREE.MathUtils.lerp(0.0, 0.1, local)
-    } else if (p < 0.72) {
-      // Close-up on ornate pendant
-      const local = (p - 0.46) / 0.26
-      const smooth = Math.sin(local * Math.PI * 0.5)
-      targetPosX = THREE.MathUtils.lerp(0.72, 0.55, smooth)
-      targetPosY = THREE.MathUtils.lerp(0.32, 1.02, smooth)
-      targetPosZ = THREE.MathUtils.lerp(0.0, 1.55, smooth)
-      targetScale = THREE.MathUtils.lerp(0.8, 0.84, smooth)
-      targetRotY += THREE.MathUtils.lerp(0.62, 0.08, smooth)
-      targetRotX += THREE.MathUtils.lerp(0.1, -0.06, smooth)
-    } else if (p < 0.88) {
-      // Three-quarter profile showcasing gold finish
-      const local = (p - 0.72) / 0.16
-      targetPosX = THREE.MathUtils.lerp(0.55, 0.95, local)
-      targetPosY = THREE.MathUtils.lerp(1.02, 0.34, local)
-      targetPosZ = THREE.MathUtils.lerp(1.55, 0.25, local)
-      targetScale = THREE.MathUtils.lerp(0.84, 0.74, local)
-      targetRotY += THREE.MathUtils.lerp(0.08, -0.52, local)
-      targetRotX += THREE.MathUtils.lerp(-0.06, 0.05, local)
+    if (isMobile) {
+      if (p < 0.22) {
+        const local = p / 0.22
+        targetPosX = 0
+        targetPosY = THREE.MathUtils.lerp(-0.06, 0.0, local)
+        targetScale = THREE.MathUtils.lerp(0.41, 0.46, local)
+        targetRotY += THREE.MathUtils.lerp(-0.14, 0.12, local)
+      } else if (p < 0.48) {
+        const local = (p - 0.22) / 0.26
+        targetPosX = 0
+        targetPosY = THREE.MathUtils.lerp(0.0, 0.08, local)
+        targetScale = THREE.MathUtils.lerp(0.46, 0.52, local)
+        targetRotY += THREE.MathUtils.lerp(0.12, 0.58, local)
+        targetRotX += THREE.MathUtils.lerp(0.0, 0.08, local)
+      } else if (p < 0.74) {
+        const local = (p - 0.48) / 0.26
+        const smooth = Math.sin(local * Math.PI * 0.5)
+        targetPosX = 0
+        targetPosY = THREE.MathUtils.lerp(0.08, 0.52, smooth)
+        targetPosZ = THREE.MathUtils.lerp(0.0, 1.15, smooth)
+        targetScale = THREE.MathUtils.lerp(0.52, 0.56, smooth)
+        targetRotY += THREE.MathUtils.lerp(0.58, 0.06, smooth)
+        targetRotX += THREE.MathUtils.lerp(0.08, -0.05, smooth)
+      } else if (p < 0.88) {
+        const local = (p - 0.74) / 0.14
+        targetPosX = 0
+        targetPosY = THREE.MathUtils.lerp(0.52, 0.02, local)
+        targetPosZ = THREE.MathUtils.lerp(1.15, 0.15, local)
+        targetScale = THREE.MathUtils.lerp(0.56, 0.46, local)
+        targetRotY += THREE.MathUtils.lerp(0.06, -0.45, local)
+      } else {
+        const local = (p - 0.88) / 0.12
+        targetPosX = 0
+        targetPosY = THREE.MathUtils.lerp(0.02, 1.45, local)
+        targetPosZ = THREE.MathUtils.lerp(0.15, -1.0, local)
+        targetScale = THREE.MathUtils.lerp(0.46, 0.32, local)
+        targetRotY += THREE.MathUtils.lerp(-0.45, -0.7, local)
+      }
     } else {
-      // Smoothly transitions out
-      const local = (p - 0.88) / 0.12
-      targetPosX = THREE.MathUtils.lerp(0.95, 1.05, local)
-      targetPosY = THREE.MathUtils.lerp(0.34, 1.75, local)
-      targetPosZ = THREE.MathUtils.lerp(0.25, -1.2, local)
-      targetRotY += THREE.MathUtils.lerp(-0.52, -0.78, local)
-      targetScale = THREE.MathUtils.lerp(0.74, 0.52, local)
+      const startX = isTablet ? 0.95 : 1.48
+      const baseScale = isTablet ? 0.56 : 0.68
+      if (p < 0.22) {
+        const local = p / 0.22
+        targetPosX = THREE.MathUtils.lerp(startX, startX * 0.78, local)
+        targetPosY = THREE.MathUtils.lerp(0.34, 0.28, local)
+        targetScale = THREE.MathUtils.lerp(baseScale, baseScale + 0.06, local)
+        targetRotY += THREE.MathUtils.lerp(-0.22, 0.08, local)
+      } else if (p < 0.46) {
+        const local = (p - 0.22) / 0.24
+        targetPosX = THREE.MathUtils.lerp(startX * 0.78, startX * 0.5, local)
+        targetPosY = THREE.MathUtils.lerp(0.28, 0.32, local)
+        targetScale = THREE.MathUtils.lerp(baseScale + 0.06, baseScale + 0.12, local)
+        targetRotY += THREE.MathUtils.lerp(0.08, 0.62, local)
+        targetRotX += THREE.MathUtils.lerp(0.0, 0.1, local)
+      } else if (p < 0.72) {
+        const local = (p - 0.46) / 0.26
+        const smooth = Math.sin(local * Math.PI * 0.5)
+        targetPosX = THREE.MathUtils.lerp(startX * 0.5, startX * 0.38, smooth)
+        targetPosY = THREE.MathUtils.lerp(0.32, 1.02, smooth)
+        targetPosZ = THREE.MathUtils.lerp(0.0, 1.55, smooth)
+        targetScale = THREE.MathUtils.lerp(baseScale + 0.12, baseScale + 0.16, smooth)
+        targetRotY += THREE.MathUtils.lerp(0.62, 0.08, smooth)
+        targetRotX += THREE.MathUtils.lerp(0.1, -0.06, smooth)
+      } else if (p < 0.88) {
+        const local = (p - 0.72) / 0.16
+        targetPosX = THREE.MathUtils.lerp(startX * 0.38, startX * 0.65, local)
+        targetPosY = THREE.MathUtils.lerp(1.02, 0.34, local)
+        targetPosZ = THREE.MathUtils.lerp(1.55, 0.25, local)
+        targetScale = THREE.MathUtils.lerp(baseScale + 0.16, baseScale + 0.06, local)
+        targetRotY += THREE.MathUtils.lerp(0.08, -0.52, local)
+        targetRotX += THREE.MathUtils.lerp(-0.06, 0.05, local)
+      } else {
+        const local = (p - 0.88) / 0.12
+        targetPosX = THREE.MathUtils.lerp(startX * 0.65, startX * 0.72, local)
+        targetPosY = THREE.MathUtils.lerp(0.34, 1.75, local)
+        targetPosZ = THREE.MathUtils.lerp(0.25, -1.2, local)
+        targetRotY += THREE.MathUtils.lerp(-0.52, -0.78, local)
+        targetScale = THREE.MathUtils.lerp(baseScale + 0.06, baseScale * 0.75, local)
+      }
     }
 
     // Gentle floating breath when motion is allowed
@@ -276,7 +316,11 @@ export function GoldNecklaceModel({ scrollState, reducedMotion }: GoldNecklaceMo
   })
 
   return (
-    <group ref={rootRef} position={[1.48, 0.34, 0]} scale={0.68}>
+    <group
+      ref={rootRef}
+      position={[isMobile ? 0 : isTablet ? 0.95 : 1.48, isMobile ? -0.06 : 0.34, 0]}
+      scale={isMobile ? 0.41 : isTablet ? 0.56 : 0.68}
+    >
       {/* Main braided gold collar tubes */}
       <mesh geometry={outerTubeGeo} material={materials.polishedGold} castShadow receiveShadow />
       <mesh geometry={innerTubeGeo} material={materials.champagneGold} castShadow receiveShadow />

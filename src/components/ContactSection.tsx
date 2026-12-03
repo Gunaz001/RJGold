@@ -64,10 +64,10 @@ export function ContactSection() {
             </div>
 
             {/* Primary CTAs */}
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3.5 sm:gap-4">
               <a
                 href="tel:+919894873473"
-                className="inline-flex items-center gap-2.5 bg-[#C5A15A] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#171512] transition-colors duration-300 hover:bg-[#D4AF37]"
+                className="inline-flex items-center justify-center gap-2.5 bg-[#C5A15A] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#171512] transition-colors duration-300 hover:bg-[#D4AF37]"
               >
                 <Phone className="h-4 w-4" />
                 Call Now
@@ -77,7 +77,7 @@ export function ContactSection() {
                 href="https://wa.me/919894873473?text=Hello%20RJ%20GOLD%2C%20I%20would%20like%20to%20enquire%20about%20your%20gold%20jewellery%20collections."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 border border-[#C5A15A] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#FFFDF7] transition-colors duration-300 hover:bg-[#C5A15A]/15 hover:text-[#D4AF37]"
+                className="inline-flex items-center justify-center gap-2.5 border border-[#C5A15A] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#FFFDF7] transition-colors duration-300 hover:bg-[#C5A15A]/15 hover:text-[#D4AF37]"
               >
                 <MessageCircle className="h-4 w-4 text-[#C5A15A]" />
                 WhatsApp Us
@@ -87,7 +87,7 @@ export function ContactSection() {
                 href="https://www.google.com/maps/search/?api=1&query=RJ+GOLD+Coimbatore+Tamil+Nadu"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 border border-[#F8F5EC]/25 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#F8F5EC]/90 transition-colors duration-300 hover:border-[#C5A15A] hover:text-[#D4AF37]"
+                className="inline-flex items-center justify-center gap-2.5 border border-[#F8F5EC]/25 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#F8F5EC]/90 transition-colors duration-300 hover:border-[#C5A15A] hover:text-[#D4AF37]"
               >
                 <MapPin className="h-4 w-4 text-[#C5A15A]" />
                 Get Directions

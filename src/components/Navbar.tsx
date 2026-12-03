@@ -95,7 +95,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden bg-[#171512] text-[#F8F5EC] border-t border-[#C5A15A]/20">
+        <div className="md:hidden bg-[#171512]/98 text-[#F8F5EC] border-t border-[#C5A15A]/20 backdrop-blur-md">
           <nav
             aria-label="Mobile Navigation"
             className="rj-container flex flex-col gap-5 py-8"
@@ -111,13 +111,23 @@ export function Navbar() {
               </a>
             ))}
             <div className="gold-hairline my-2" />
-            <a
-              href="tel:+919894873473"
-              className="inline-flex items-center gap-2.5 text-xs uppercase tracking-[0.22em] text-[#C5A15A]"
-            >
-              <Phone className="h-4 w-4" />
-              +91 98948 73473
-            </a>
+            <div className="grid grid-cols-2 gap-3 pt-1">
+              <a
+                href="tel:+919894873473"
+                className="inline-flex items-center justify-center gap-2 bg-[#C5A15A] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#171512]"
+              >
+                <Phone className="h-3.5 w-3.5" />
+                Call Now
+              </a>
+              <a
+                href="https://wa.me/919894873473"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 border border-[#C5A15A]/60 px-4 py-3 text-[11px] font-medium uppercase tracking-[0.18em] text-[#FFFDF7]"
+              >
+                WhatsApp
+              </a>
+            </div>
           </nav>
         </div>
       )}
