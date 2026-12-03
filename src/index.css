@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-champagne: #C5A15A;
+  --color-metallic: #D4AF37;
+  --color-antique: #9C762E;
+  --color-ivory: #F8F5EC;
+  --color-cream: #FFFDF7;
+  --color-espresso: #211A12;
+  --color-charcoal: #171512;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F8F5EC;
+    color: #211A12;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Custom editorial container with 4-6% horizontal padding on desktop, 4% tablet, ~20px mobile */
+.rj-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 768px) {
+  .rj-container {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .rj-container {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+}
+
+/* Subtle gold hairline divider */
+.gold-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(197, 161, 90, 0.45), transparent);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
