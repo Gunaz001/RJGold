@@ -40,6 +40,14 @@ export default function HeroCanvas({ scrollState, reducedMotion }: HeroCanvasPro
           intensity={2.4}
           color="#E5C97B"
         />
+        {/* Crisp rim light to sculpt the obsidian mannequin silhouette & collarbone */}
+        <spotLight
+          position={[0.5, 5.5, -4.5]}
+          angle={0.65}
+          penumbra={0.9}
+          intensity={4.2}
+          color="#FFF3D6"
+        />
         <pointLight position={[1.5, -2.5, 3.5]} intensity={1.5} color="#D4AF37" />
 
         {/* Procedural Studio Environment Map for liquid-gold reflections (zero external HDRI dependency) */}

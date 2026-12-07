@@ -172,19 +172,21 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Scroll-driven Editorial Captions */}
+          {/* Scroll-driven Editorial Captions — positioned at top on mobile so the 3D mannequin + necklace shines in the bottom half of the hero */}
           {activeScene > 0 && (
-            <div className="max-w-md transition-all duration-500 ease-out">
-              <p className="mb-3 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.28em] text-[#C5A15A]">
-                <span className="h-px w-6 bg-[#C5A15A]/70" />
-                RJ GOLD Craft
-              </p>
-              <h2 className="font-serif text-3xl font-normal text-[#FFFDF7] sm:text-4xl">
-                {SCROLL_SCENES[activeScene].title}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#F8F5EC]/75">
-                {SCROLL_SCENES[activeScene].caption}
-              </p>
+            <div className="absolute top-24 left-0 right-0 rj-container md:top-1/2 md:-translate-y-1/2 transition-all duration-500 ease-out">
+              <div className="max-w-md">
+                <p className="mb-2.5 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.28em] text-[#C5A15A]">
+                  <span className="h-px w-6 bg-[#C5A15A]/70" />
+                  RJ GOLD Craft
+                </p>
+                <h2 className="font-serif text-3xl font-normal text-[#FFFDF7] sm:text-4xl">
+                  {SCROLL_SCENES[activeScene].title}
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#F8F5EC]/75">
+                  {SCROLL_SCENES[activeScene].caption}
+                </p>
+              </div>
             </div>
           )}
 
